@@ -1,0 +1,446 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Yeseva+One&display=swap");
+
+
+/* -------------------------------- */
+/* BASIC PAGE SETUP                 */
+/* -------------------------------- */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  background-color: #111111;
+  font-family: "Inter", sans-serif;
+}
+
+button {
+  font-family: "Inter", sans-serif;
+}
+
+
+/* -------------------------------- */
+/* OUTER APP CONTAINER              */
+/* -------------------------------- */
+
+.app {
+  width: 100%;
+  height: 100dvh;
+  padding: 6px;
+  background-color: #111111;
+}
+
+
+
+/* -------------------------------- */
+/* MAIN GRID                        */
+/* -------------------------------- */
+
+.museum-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.7fr;
+  gap: 6px;
+  height: calc(100dvh - 12px);
+  min-height: 650px;
+}
+
+
+/* -------------------------------- */
+/* LEFT ARTWORK CARD                */
+/* -------------------------------- */
+
+.artwork-card {
+  background-color: #dad3b8;
+  border-radius: 18px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  /* min-height: 650px; */
+}
+
+
+/* Artwork image */
+
+.artwork-card img {
+  width: 100%;
+  flex: 1;
+  min-height: 430px;
+  object-fit: cover;
+  display: block;
+  background-color: #dad3b8;
+}
+
+
+/* Artwork text section */
+
+.artwork-info {
+  padding: 22px 22px 12px;
+}
+
+
+/* Artwork title */
+
+.artwork-title {
+  margin: 0 0 12px;
+  font-family: "Instrument Serif", serif;
+  font-size: 2.2rem;
+  font-weight: 400;
+  line-height: 1;
+  color: #171717;
+}
+
+
+.variables {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Clickable artwork attributes */
+.artwork-attribute {
+  width: fit-content;
+  padding: 8px 14px;
+  background-color: #3d2a1f;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: #f4efe3;
+  font-family: "Inter", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.artwork-attribute:hover {
+  background-color: #2f2018;
+  border-color: #f4efe3;
+  transform: translateY(-1px);
+}
+
+.artwork-attribute:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.artwork-attribute:focus-visible {
+  outline: 2px solid #f4efe3;
+  outline-offset: 2px;
+}
+
+.error-message {
+  margin: 12px 0 0;
+  color: #7a1f1f;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+
+/* Discover button */
+
+.discover-button {
+  margin: 10px 22px 22px;
+  padding: 12px 18px;
+  background-color: transparent;
+  border: 1px solid #222222;
+  border-radius: 999px;
+  color: #171717;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.discover-button:hover {
+  background-color: #171717;
+  color: #f3eee2;
+  transform: translateY(-2px);
+}
+
+
+/* -------------------------------- */
+/* RIGHT SIDE                       */
+/* -------------------------------- */
+
+.right-section {
+  height: 100%;
+  min-height: 0;
+
+  display: grid;
+  grid-template-rows: 1.3fr 1fr;
+  gap: 6px;
+}
+
+
+/* -------------------------------- */
+/* LARGE HERO CARD                  */
+/* -------------------------------- */
+
+.hero-card {
+  background:
+    linear-gradient(
+      rgba(57, 42, 28, 0.35),
+      rgba(57, 42, 28, 0.35)
+    ),
+    url("./assets/painting-background.jpg");
+  background-position: center;
+  background-size: cover;
+  border: 1px solid rgba(224, 219, 211, 0.75);
+  border-radius: 18px;
+  padding: 40px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  min-height: 350px;
+}
+
+
+/* Main website title */
+
+.site-title {
+  margin: 0;
+  max-width: 700px;
+  font-family: "Yeseva One", serif;
+  font-size: clamp(3.2rem, 7vw, 6.5rem);
+  font-weight: 400;
+  line-height: 0.88;
+  letter-spacing: -3px;
+  color: #f4efe3;
+}
+
+
+/* Website subtitle */
+
+.site-description {
+  max-width: 570px;
+  margin: 28px 0 0;
+  font-family: "Inter", sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #eee6d8;
+}
+
+
+/* -------------------------------- */
+/* TWO SMALL BOTTOM CARDS           */
+/* -------------------------------- */
+
+.bottom-cards {
+  min-height: 0;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+/* Both cards share these styles */
+
+.ban-list-card,
+.seen-artworks-card {
+  border-radius: 18px;
+  padding: 25px;
+  overflow: hidden;
+  min-height: 0;
+
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* Left bottom card */
+
+.ban-list-card {
+  background-color: #b87b69;
+}
+
+
+/* Right bottom card */
+
+.seen-artworks-card {
+  background-color: #aba27b;
+}
+
+
+/* Small card titles */
+
+.ban-list-title,
+.seen-artworks-title {
+  margin: 0;
+  font-family: "Instrument Serif", serif;
+  font-size: 2rem;
+  font-weight: 400;
+  color: #1c1b18;
+}
+
+.ban-list-items,
+.seen-list-items {
+  margin-top: 18px;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.ban-list-items {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 8px;
+}
+
+.ban-list-item {
+  padding: 8px 14px;
+  background-color: #3d2a1f;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: #f4efe3;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.ban-list-item:hover {
+  background-color: #2f2018;
+  border-color: #f4efe3;
+  transform: translateY(-1px);
+}
+
+.seen-list-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-right: 6px;
+}
+
+.seen-list-item {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.seen-list-item img {
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  object-fit: cover;
+  background-color: rgba(61, 42, 31, 0.18);
+}
+
+.seen-list-item p {
+  margin: 0;
+  color: #1c1b18;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.empty-list-message {
+  margin: 0;
+  color: rgba(28, 27, 24, 0.7);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+
+/* -------------------------------- */
+/* RESPONSIVE TABLET LAYOUT         */
+/* -------------------------------- */
+
+@media (max-width: 850px) {
+  body {
+    align-items: flex-start;
+  }
+
+  .museum-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.7fr;
+    gap: 6px;
+
+    height: calc(100dvh - 12px);
+  }
+
+  .artwork-card {
+    background-color: #aba27b;
+    border-radius: 18px;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+
+    min-height: calc(100vh - 12px);
+  }
+
+  .right-section {
+    grid-template-rows: auto auto;
+  }
+
+  .hero-card {
+    min-height: 400px;
+  }
+}
+
+
+/* -------------------------------- */
+/* RESPONSIVE PHONE LAYOUT          */
+/* -------------------------------- */
+
+@media (max-width: 550px) {
+  body {
+    padding: 15px;
+  }
+
+  .app {
+    border-radius: 18px;
+  }
+
+  .museum-grid {
+    gap: 5px;
+  }
+
+  .bottom-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-card {
+    padding: 28px;
+    min-height: 350px;
+  }
+
+  .site-title {
+    font-size: 3rem;
+    letter-spacing: -2px;
+  }
+
+  .site-description {
+    font-size: 0.85rem;
+  }
+
+  .artwork-card {
+    min-height: 550px;
+  }
+
+  .artwork-card img {
+    min-height: 360px;
+  }
+}
